@@ -22,11 +22,17 @@ useHead({
         <img src="/kass.svg" alt="" width="43" height="43">
         Kassikiri
       </NuxtLink>
-      <nav class="tavalingid" aria-label="Peamenüü">
-        <NuxtLink v-for="link in lingid" :key="link.to" :to="link.to">
-          {{ link.label }}
-        </NuxtLink>
-      </nav>
+      <Menubar :model="lingid" aria-label="Peamenüü" class="nav-prime" breakpoint="850px">
+        <template #item="{ item, props }">
+          <NuxtLink v-slot="{ href, navigate }" :to="item.to" custom>
+            <a v-bind="props.action" :href="href"
+              :aria-current="route.path === item.to ? 'page' : undefined"
+              @click="navigate">
+              {{ item.label }}
+            </a>
+          </NuxtLink>
+        </template>
+      </Menubar>
     </header>
     <NuxtRouteAnnouncer />
     <main>
@@ -34,13 +40,31 @@ useHead({
     </main>
     <footer class="jalus">
       <span>Karl Kundla · K-MM-24</span>
-      <b>Nuxt</b>
+      <b>PrimeVue</b>
     </footer>
   </div>
 </template>
 
 <style>
-.tavalingid { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; font-weight: 600 }
-.tavalingid a { padding-block: 7px }
-.tavalingid a:hover, .tavalingid a[aria-current="page"] { color: var(--kiri); text-decoration: underline; text-underline-offset: 6px }
+.nav-prime.p-menubar { background: transparent; padding: 0; border: 0 }
+.nav-prime .p-menubar-item-link {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tint);
+  padding: 11px 15px;
+  border-radius: 6px;
+}
+.nav-prime .p-menubar-item-link[aria-current="page"] { background: #b13d1c; color: white }
+.nav-prime .p-menubar-button { color: var(--tint); width: 44px; height: 44px }
+@media (max-width: 850px) {
+  .nav-prime.p-menubar .p-menubar-root-list {
+    right: 0;
+    left: auto;
+    margin-top: 8px;
+    min-width: 205px;
+    background: var(--paber);
+    border: 1px solid var(--tint);
+    padding: 8px;
+  }
+}
 </style>
